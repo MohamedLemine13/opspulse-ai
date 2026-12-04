@@ -1,0 +1,14 @@
+{
+    "selected_model": "tuned_random_forest",
+    "threshold": 0.8151293586082484,
+    "minimum_validation_recall": 0.8,
+    "validation_recall": 1.0,
+    "validation_precision": 1.0,
+    "validation_f1": 1.0,
+    "stress_recall": 0.6866666666666666,
+    "stress_precision": 0.6798679867986799,
+    "stress_f1": 0.6832504145936982,
+    "meets_recall_on_stress_data": false,
+    "stress_dataset_sha256": "40873c567597da27fcccc690d553fd1e1bb04e167e228a6a67ec466186c1dc94",
+    "stress_rows": 1000
+}
