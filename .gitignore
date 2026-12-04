@@ -67,3 +67,14 @@ models/model_metadata.json
 
 # Individual generated predictions
 reports/ml/test_predictions.csv
+
+# Stage 5: Generated evaluation datasets
+data/evaluation/*
+!data/evaluation/.gitkeep
+
+# Optimized model artifacts
+models/optimized/*.joblib
+models/optimized/model_metadata.json
+
+# Individual generated predictions
+reports/evaluation/stress_predictions.csv

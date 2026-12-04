@@ -16,13 +16,14 @@ and data processing techniques.
 
 ## Current Stage
 
-Stage 4: Machine Learning Incident Detection
+Stage 5: Model Evaluation, Benchmarking and Optimization
 
 Completed stages:
 
 - Stage 1 — Rule-Based Incident Detection
 - Stage 2 — Data Engineering Pipeline
 - Stage 3 — Big Data Processing with Apache Spark
+- Stage 4 — Machine Learning Incident Detection
 
 ### Features
 
@@ -673,13 +674,222 @@ evaluation, serialization and inference.
 Further model evaluation and optimization
 will be introduced in the next stage.
 
+## Stage 5 — Model Evaluation and Optimization
+
+This stage introduces systematic Machine Learning
+evaluation, hyperparameter optimization, probability
+calibration and classification threshold selection.
+
+### Technologies
+
+- Scikit-learn
+- Pandas
+- NumPy
+- Matplotlib
+- Joblib
+- Pytest
+
+### Evaluation Strategy
+
+The original validated dataset is divided
+chronologically into:
+
+| Dataset | Observations | Purpose |
+|---------|-------------|---------|
+| Model fitting | 550 | Training and hyperparameter search |
+| Calibration | 150 | Probability calibration |
+| Validation | 150 | Model and threshold selection |
+| Historical test | 150 | Historical benchmarking |
+
+An independently generated synthetic dataset
+containing 1,000 additional observations is used
+for robustness evaluation.
+
+The historical test dataset was previously used
+during Stage 4 and is not considered a completely
+untouched final test set.
+
+### Hyperparameter Optimization
+
+GridSearchCV is used to optimize Logistic Regression
+and Random Forest hyperparameters.
+
+TimeSeriesSplit provides chronological cross-validation.
+
+Average Precision is used as the hyperparameter
+search objective.
+
+### Threshold Optimization
+
+The operational objective is to maximize precision
+while maintaining at least 80% recall on the
+validation dataset.
+
+The recall requirement is configurable.
+
+### Probability Calibration
+
+A sigmoid calibration model is fitted using a
+separate calibration dataset.
+
+Calibrated and uncalibrated probabilities are
+compared using validation Brier scores.
+
+### Evaluation Metrics
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+- Average Precision
+- Brier score
+- False positive rate
+- False negative rate
+- Alerts per 1,000 observations
+
+### Compared Approaches
+
+- Original rule-based detector
+- Logistic Regression
+- Random Forest
+- Isolation Forest
+- Optimized Logistic Regression
+- Optimized Random Forest
+
+### Independent Stress Evaluation
+
+The independent dataset contains challenging
+operational scenarios including:
+
+- Expected CPU-intensive workloads
+- Healthy memory caching
+- High traffic
+- Service failures
+- CPU overload
+- Memory degradation
+- Subtle performance degradation
+
+The scenarios intentionally contain overlapping
+feature distributions to investigate robustness.
+
+### Execute the Evaluation Pipeline
+
+```bash
+python -m src.generate_raw_data
+python -m src.prepare_data
+python -m src.evaluation.stress_data
+python -m src.evaluation.benchmark --min-recall 0.80
+```
+
+### Feature Ablation Experiment
+
+```bash
+python -m src.evaluation.feature_experiment
+```
+
+This experiment measures the effect of removing
+individual input features and retraining a classifier.
+
+### Optimized Model Inference
+
+```bash
+python -m src.evaluation.predict \
+    --cpu 98 \
+    --memory 60 \
+    --error-rate 0.03 \
+    --latency 500
+```
+
+The optimized inference component preserves:
+
+- The trained estimator
+- Its fitted preprocessing pipeline
+- The optional probability calibrator
+- The optimized classification threshold
+
+### Model Artifacts
+
+- `models/optimized/incident_model.joblib`
+- `models/optimized/model_metadata.json`
+
+The original Stage 4 model remains unchanged.
+
+### Evaluation Reports
+
+Generated reports are located in:
+
+`reports/evaluation/`
+
+They contain hyperparameter search results,
+validation metrics, historical benchmarks,
+independent evaluation results, threshold analysis,
+calibration results and detailed error analysis.
+
+### Evaluation Figures
+
+Generated visualizations include:
+
+- ROC curves
+- Precision-Recall curves
+- Reliability diagrams
+- Confusion matrices
+- Classification threshold analysis
+
+### Experimental Results
+
+| Model | Historical F1 | Independent F1 |
+|-------|---------------|----------------|
+| Rule-based | TBD | TBD |
+| Logistic Regression | TBD | TBD |
+| Random Forest | TBD | TBD |
+| Isolation Forest | TBD | TBD |
+| Tuned Logistic Regression | TBD | TBD |
+| Tuned Random Forest | TBD | TBD |
+
+Results must be populated using actual measurements.
+
+### Exploratory Analysis
+
+Open:
+
+`notebooks/model_evaluation.ipynb`
+
+### Automated Testing
+
+```bash
+python -m pytest -q
+```
+
+Tests cover evaluation metrics, threshold selection,
+chronological splitting, calibration, hyperparameter
+search, reproducibility and inference consistency.
+
+### Current Limitations
+
+- All observations are synthetic.
+- The calibration dataset is relatively small.
+- Real production incidents may exhibit significantly
+  different operational patterns.
+- Some incident scenarios cannot be reliably
+  distinguished using the four available features.
+- The historical test dataset has already been used
+  in an earlier development stage.
+- Synthetic timestamps do not reproduce realistic
+  temporal dependencies or production drift.
+- Meeting a recall constraint during validation
+  does not guarantee meeting it in production.
+
+Future stages will introduce Deep Learning and
+log-based incident analysis.
+
 ## Roadmap
 
 - [x] Rule-based incident detection
 - [x] Data preparation and validation pipeline
 - [x] Big Data processing with Apache Spark
 - [x] Machine Learning-based incident detection
-- [ ] Model evaluation and optimization
+- [x] Model evaluation and optimization
 - [ ] Deep Learning-based log analysis
 - [ ] Generative AI and RAG troubleshooting
 - [ ] FastAPI integration

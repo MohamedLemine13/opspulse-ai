@@ -1,0 +1,33 @@
+model,params,mean_train_score,mean_test_score,std_test_score,rank_test_score,mean_fit_time
+logistic_regression,"{'classifier__C': 0.01, 'classifier__class_weight': None}",0.9629733985252061,0.9706070950792315,0.01214299770427117,5,0.028528372446695965
+logistic_regression,"{'classifier__C': 0.01, 'classifier__class_weight': 'balanced'}",0.961376465629507,0.969723920158052,0.011036524003083914,7,0.011360724767049154
+logistic_regression,"{'classifier__C': 0.1, 'classifier__class_weight': None}",0.9641708144808501,0.9699733059675538,0.014371047480726973,6,0.009485006332397461
+logistic_regression,"{'classifier__C': 0.1, 'classifier__class_weight': 'balanced'}",0.9631733583362774,0.9692218106040401,0.01326616519528807,8,0.013405481974283854
+logistic_regression,"{'classifier__C': 1.0, 'classifier__class_weight': None}",0.9725606369479479,0.973805873920467,0.01944738286172801,3,0.01125661532084147
+logistic_regression,"{'classifier__C': 1.0, 'classifier__class_weight': 'balanced'}",0.9734974787769947,0.973655668811631,0.020512628409527195,4,0.01265247662862142
+logistic_regression,"{'classifier__C': 10.0, 'classifier__class_weight': None}",0.984159145083552,0.9837208277626726,0.018323065307749506,1,0.011337359746297201
+logistic_regression,"{'classifier__C': 10.0, 'classifier__class_weight': 'balanced'}",0.9842563030512638,0.9828825447702191,0.01889159881602945,2,0.011997222900390625
+random_forest,"{'class_weight': None, 'max_depth': 4, 'min_samples_leaf': 1, 'n_estimators': 100}",1.0,1.0,6.409875621278546e-17,1,0.20208382606506348
+random_forest,"{'class_weight': None, 'max_depth': 4, 'min_samples_leaf': 1, 'n_estimators': 200}",1.0,1.0,0.0,1,0.3938531080881755
+random_forest,"{'class_weight': None, 'max_depth': 4, 'min_samples_leaf': 4, 'n_estimators': 100}",0.9993071592794585,0.9974145625461416,0.003656360711914044,13,0.186358372370402
+random_forest,"{'class_weight': None, 'max_depth': 4, 'min_samples_leaf': 4, 'n_estimators': 200}",0.9993071592794586,0.9970028641081271,0.00423859022656167,18,0.31015944480895996
+random_forest,"{'class_weight': None, 'max_depth': 8, 'min_samples_leaf': 1, 'n_estimators': 100}",1.0,1.0,0.0,1,0.13360142707824707
+random_forest,"{'class_weight': None, 'max_depth': 8, 'min_samples_leaf': 1, 'n_estimators': 200}",1.0,1.0,0.0,1,0.2209313710530599
+random_forest,"{'class_weight': None, 'max_depth': 8, 'min_samples_leaf': 4, 'n_estimators': 100}",0.9993071592794585,0.9974145625461416,0.0036563607119140967,13,0.09671696027119954
+random_forest,"{'class_weight': None, 'max_depth': 8, 'min_samples_leaf': 4, 'n_estimators': 200}",0.9993071592794585,0.9970028641081273,0.004238590226561723,16,0.1716946760813395
+random_forest,"{'class_weight': None, 'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 100}",1.0,1.0,0.0,1,0.07885654767354329
+random_forest,"{'class_weight': None, 'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200}",1.0,1.0,0.0,1,0.14041614532470703
+random_forest,"{'class_weight': None, 'max_depth': None, 'min_samples_leaf': 4, 'n_estimators': 100}",0.9993071592794585,0.9974145625461416,0.0036563607119140967,13,0.06655510266621907
+random_forest,"{'class_weight': None, 'max_depth': None, 'min_samples_leaf': 4, 'n_estimators': 200}",0.9993071592794585,0.9970028641081273,0.004238590226561723,16,0.11914126078287761
+random_forest,"{'class_weight': 'balanced', 'max_depth': 4, 'min_samples_leaf': 1, 'n_estimators': 100}",1.0,0.9988744817692186,0.0015917231466692596,9,0.060816049575805664
+random_forest,"{'class_weight': 'balanced', 'max_depth': 4, 'min_samples_leaf': 1, 'n_estimators': 200}",1.0,0.9988744817692186,0.0015917231466692856,9,0.11384073893229167
+random_forest,"{'class_weight': 'balanced', 'max_depth': 4, 'min_samples_leaf': 4, 'n_estimators': 100}",0.9993071592794585,0.9935045908089871,0.009185895771093267,22,0.057221571604410805
+random_forest,"{'class_weight': 'balanced', 'max_depth': 4, 'min_samples_leaf': 4, 'n_estimators': 200}",0.9990634945621095,0.9944178640479245,0.00789433237043562,19,0.11143016815185547
+random_forest,"{'class_weight': 'balanced', 'max_depth': 8, 'min_samples_leaf': 1, 'n_estimators': 100}",1.0,0.9990934840657832,0.001282007128676653,7,0.05702567100524902
+random_forest,"{'class_weight': 'balanced', 'max_depth': 8, 'min_samples_leaf': 1, 'n_estimators': 200}",1.0,0.9988744817692186,0.0015917231466692334,9,0.11389827728271484
+random_forest,"{'class_weight': 'balanced', 'max_depth': 8, 'min_samples_leaf': 4, 'n_estimators': 100}",0.9993071592794585,0.9935045908089871,0.00918589577109332,22,0.05809831619262695
+random_forest,"{'class_weight': 'balanced', 'max_depth': 8, 'min_samples_leaf': 4, 'n_estimators': 200}",0.9990634945621094,0.9944178640479245,0.007894332370435724,19,0.11218579610188802
+random_forest,"{'class_weight': 'balanced', 'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 100}",1.0,0.9990934840657832,0.001282007128676653,7,0.0573721726735433
+random_forest,"{'class_weight': 'balanced', 'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200}",1.0,0.9988744817692186,0.0015917231466692334,9,0.11332956949869792
+random_forest,"{'class_weight': 'balanced', 'max_depth': None, 'min_samples_leaf': 4, 'n_estimators': 100}",0.9993071592794585,0.9935045908089871,0.00918589577109332,22,0.05708750089009603
+random_forest,"{'class_weight': 'balanced', 'max_depth': None, 'min_samples_leaf': 4, 'n_estimators': 200}",0.9990634945621094,0.9944178640479245,0.007894332370435724,19,0.11237764358520508
